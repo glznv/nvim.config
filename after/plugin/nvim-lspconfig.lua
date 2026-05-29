@@ -1,6 +1,3 @@
--- Taken from nvim-lspconfig server_configuration.md
--- Make aware Lua LSP of neovim 
-
 local lspconfig = require('lspconfig')
 
 lspconfig.lua_ls.setup({
@@ -28,29 +25,5 @@ lspconfig.lua_ls.setup({
   }
 })
 
-lspconfig.ccls.setup({
-})
-
-lspconfig.rust_analyzer.setup({
-	on_attach = function(client, bufnr)
-        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-    end,
-    settings = {
-        ["rust-analyzer"] = {
-            imports = {
-                granularity = {
-                    group = "module",
-                },
-                prefix = "self",
-            },
-            cargo = {
-                buildScripts = {
-                    enable = true,
-                },
-            },
-            procMacro = {
-                enable = true
-            },
-        }
-    }
-})
+lspconfig.ccls.setup({})
+lspconfig.ocamllsp.setup({})
