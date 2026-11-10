@@ -1,6 +1,10 @@
 local lspconfig = require('lspconfig')
 
+-- advertise blink.cmp completion capabilities to every server
+local capabilities = require('blink.cmp').get_lsp_capabilities()
+
 lspconfig.lua_ls.setup({
+	capabilities = capabilities,
 	on_init = function(client)
 		local path = client.workspace_folders[1].name
 		if vim.uv.fs_stat(path..'/.luarc.json') or vim.uv.fs_stat(path..'/.luarc.jsonc') then
@@ -25,5 +29,5 @@ lspconfig.lua_ls.setup({
   }
 })
 
-lspconfig.ccls.setup({})
-lspconfig.ocamllsp.setup({})
+lspconfig.ccls.setup({ capabilities = capabilities })
+lspconfig.ocamllsp.setup({ capabilities = capabilities })
